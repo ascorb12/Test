@@ -1,0 +1,55 @@
+<Window x:Class="Dynamics365RecordSaver.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:viewmodels="clr-namespace:Dynamics365RecordSaver.ViewModels"
+        xmlns:views="clr-namespace:Dynamics365RecordSaver.Views"
+        mc:Ignorable="d"
+        Title="Dynamics 365 Record Saver Tool"
+        Height="700" Width="1000"
+        WindowStartupLocation="CenterScreen"
+        TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+        TextElement.FontWeight="Regular"
+        TextElement.FontSize="13"
+        TextOptions.TextFormattingMode="Ideal"
+        TextOptions.TextRenderingMode="Auto"
+        Background="{DynamicResource MaterialDesignPaper}"
+        FontFamily="{DynamicResource MaterialDesignFont}">
+
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type viewmodels:ConfigurationViewModel}">
+            <views:ConfigurationView />
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <materialDesign:ColorZone Grid.Row="0" Mode="PrimaryMid" Padding="16">
+            <StackPanel Orientation="Horizontal">
+                <materialDesign:PackIcon Kind="Dynamics365"
+                                       Width="32" Height="32"
+                                       VerticalAlignment="Center"
+                                       Margin="0,0,16,0"/>
+                <TextBlock Text="Dynamics 365 Record Saver Tool"
+                          VerticalAlignment="Center"
+                          FontSize="22" FontWeight="Medium"/>
+            </StackPanel>
+        </materialDesign:ColorZone>
+
+        <!-- Content -->
+        <ContentControl Grid.Row="1" Content="{Binding CurrentView}" Margin="16"/>
+
+        <!-- Status Bar -->
+        <Border Grid.Row="2" Background="{DynamicResource MaterialDesignDivider}" Padding="8">
+            <TextBlock Text="Ready" FontSize="11" Foreground="{DynamicResource MaterialDesignBodyLight}"/>
+        </Border>
+    </Grid>
+</Window>

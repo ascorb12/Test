@@ -1,0 +1,54 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon>Resources\app_icon.ico</ApplicationIcon>
+    <AssemblyName>Dynamics365RecordSaver</AssemblyName>
+    <RootNamespace>Dynamics365RecordSaver</RootNamespace>
+    <Version>1.0.0</Version>
+    <Authors>Your Company</Authors>
+    <Product>Dynamics 365 Record Saver Tool</Product>
+    <Description>Automates opening and saving D365 records to trigger client-side business logic</Description>
+
+    <!-- Self-contained deployment - no .NET install needed -->
+    <SelfContained>true</SelfContained>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+
+    <!-- Don't publish as single file - we need the folder structure for Playwright -->
+    <PublishSingleFile>false</PublishSingleFile>
+
+    <!-- Trim unused code to reduce size -->
+    <PublishTrimmed>false</PublishTrimmed>
+
+    <!-- Ready to run for faster startup -->
+    <PublishReadyToRun>true</PublishReadyToRun>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.2.2" />
+    <PackageReference Include="Microsoft.Identity.Client" Version="4.58.1" />
+    <PackageReference Include="Microsoft.Playwright" Version="1.40.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="8.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="8.0.0" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="Serilog" Version="3.1.1" />
+    <PackageReference Include="Serilog.Sinks.File" Version="5.0.0" />
+    <PackageReference Include="Serilog.Extensions.Logging" Version="8.0.0" />
+    <PackageReference Include="MaterialDesignThemes" Version="4.9.0" />
+    <PackageReference Include="MaterialDesignColors" Version="2.1.4" />
+  </ItemGroup>
+
+  <!-- Include bundled browser in output -->
+  <ItemGroup>
+    <None Include=".playwright\**\*" CopyToOutputDirectory="PreserveNewest" LinkBase=".playwright" Condition="Exists('.playwright')" />
+  </ItemGroup>
+
+</Project>
